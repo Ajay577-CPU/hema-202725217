@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 • Hema Nagendra</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff5f5;
+      background: linear-gradient(160deg, #4a0404 0%, #8b0000 50%, #2d0202 100%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient floating sparkles & hearts */
+    #bg-effects {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe4e1 0%, rgba(255, 180, 180, 0) 70%);
+      animation: twinkle linear infinite;
+      opacity: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      font-size: 16px;
+      color: rgba(255, 150, 150, 0.3);
+      animation: driftUp linear infinite;
+      bottom: -30px;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 0.9; transform: scale(1.2); }
+    }
+
+    @keyframes driftUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.3; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    /* App Container */
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Non-clickable Progress Dots (Forward-Only) */
+    .progress-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px 0 18px;
+      pointer-events: none;
+    }
+
+    .progress-bar.visible {
+      display: flex;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 220, 220, 0.28);
+      border: 1px solid rgba(255, 220, 220, 0.45);
+      transition: all 0.4s ease;
+    }
+
+    .dot.active {
+      width: 26px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff6b6b, #ffd6d6);
+      border-color: #fff;
+      box-shadow: 0 0 12px rgba(255, 107, 107, 0.8);
+    }
+
+    .dot.done {
+      background: #ff8a8a;
+    }
+
+    /* Steps */
+    .step {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeSlideIn 0.55s ease forwards;
+    }
+
+    .step.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Cover Screen (Step 0) */
+    .cover-wrap {
+      min-height: 82vh;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px 10px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 120, 120, 0.18);
+      border: 1px solid rgba(255, 180, 180, 0.45);
+      color: #ffe2e2;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .cover-title {
+      font-size: 36px;
+      line-height: 1.2;
+      color: #fff0f0;
+      text-shadow: 0 2px 18px rgba(255, 80, 80, 0.55);
+    }
+
+    .cover-subtitle {
+      font-size: 17px;
+      font-style: italic;
+      color: #ffd1d1;
+      line-height: 1.5;
+    }
+
+    .cover-heart {
+      font-size: 56px;
+      animation: heartbeat 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 60, 60, 0.7));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.12); }
+      45% { transform: scale(1); }
+      65% { transform: scale(1.08); }
+    }
+
+    /* Headings */
+    .hero-top {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffcfcf;
+      margin-bottom: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .main-title {
+      font-size: 28px;
+      line-height: 1.2;
+      color: #fff0f0;
+      text-shadow: 0 2px 14px rgba(255, 80, 80, 0.45);
+    }
+
+    .nicknames {
+      margin: 10px 0 16px;
+      font-size: 15px;
+      font-style: italic;
+      color: #ffd8d8;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 200, 200, 0.35);
+    }
+
+    .section-title {
+      font-size: 24px;
+      color: #fff0f0;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 5-Photo Masking-Tape Scrapbook Collage */
+    .scrapbook {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 4px 0 22px;
+    }
+
+    .scrap-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .photo-card {
+      position: relative;
+      background: #fff7f7;
+      padding: 6px 6px 10px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      width: 46%;
+    }
+
+    .photo-card.featured {
+      width: 68%;
+      padding: 7px 7px 12px;
+      margin: 0 auto;
+    }
+
+    .tilt-left { transform: rotate(-3deg); }
+    .tilt-right { transform: rotate(3deg); }
+    .tilt-slight-l { transform: rotate(-1.5deg); }
+    .tilt-slight-r { transform: rotate(1.8deg); }
+
+    .photo-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      border-radius: 3px;
+      background: #f2dede;
+    }
+
+    .photo-card.featured img {
+      height: 220px;
+    }
+
+    .tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 58px;
+      height: 18px;
+      background: rgba(255, 220, 220, 0.72);
+      border-radius: 2px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+
+    /* Cream Parchment Cards */
+    .parchment {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(145deg, #fff6f6 0%, #fae4e4 100%);
+      color: #4a0808;
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin: 8px 0 22px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+      text-align: left;
+      line-height: 1.7;
+      font-size: 15.5px;
+    }
+
+    .parchment::before,
+    .parchment::after {
+      content: "";
+      position: absolute;
+      width: 62px;
+      height: 20px;
+      background: rgba(255, 195, 195, 0.7);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .parchment::before {
+      top: -9px;
+      left: 14px;
+      transform: rotate(-16deg);
+    }
+
+    .parchment::after {
+      bottom: -9px;
+      right: 14px;
+      transform: rotate(-12deg);
+    }
+
+    .parchment h3 {
+      text-align: center;
+      font-size: 20px;
+      color: #8b0000;
+      margin-bottom: 12px;
+    }
+
+    .parchment p {
+      margin-bottom: 12px;
+    }
+
+    .parchment p:last-child {
+      margin-bottom: 0;
+    }
+
+    .poem-box {
+      text-align: center;
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.8;
+    }
+
+    .poem-stanza {
+      margin-bottom: 16px;
+    }
+
+    .poem-stanza:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 13 Interactive Accordion Messages */
+    .msg-hint {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #ffd8d8;
+      margin-bottom: 14px;
+      opacity: 0.92;
+    }
+
+    .msg-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .msg-item {
+      width: 100%;
+      background: linear-gradient(145deg, #fff6f6 0%, #f9e1e1 100%);
+      color: #4a0808;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      text-align: left;
+      border: 1px solid rgba(255, 205, 205, 0.6);
+    }
+
+    .msg-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-weight: bold;
+      color: #7a0909;
+      cursor: pointer;
+    }
+
+    .msg-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 16px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #4a0808;
+      border-top: 1px solid transparent;
+    }
+
+    .msg-item.open .msg-body {
+      max-height: 160px;
+      padding: 10px 16px 14px;
+      border-top-color: rgba(139, 0, 0, 0.14);
+    }
+
+    .msg-icon {
+      transition: transform 0.3s ease;
+      font-size: 14px;
+    }
+
+    .msg-item.open .msg-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 210, 210, 0.7);
+      background: linear-gradient(135deg, #e53935 0%, #a30000 100%);
+      color: #fff6f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(229, 57, 53, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-finale {
+      background: linear-gradient(135deg, #ff5252 0%, #d32f2f 50%, #8e0000 100%);
+      font-size: 16px;
+      padding: 15px 30px;
+      box-shadow: 0 10px 28px rgba(255, 82, 82, 0.45);
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      color: rgba(255, 220, 220, 0.7);
+    }
+
+    /* Confetti Celebration Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 2, 2, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .modal-card {
+      background: linear-gradient(155deg, #fff6f6 0%, #f8d8d8 100%);
+      color: #4a0808;
+      border-radius: 20px;
+      padding: 28px 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      position: relative;
+      z-index: 102;
+    }
+
+    .modal-card h2 {
+      font-size: 24px;
+      color: #9b0000;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 101;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="bg-effects"></div>
+
+  <div class="app">
+    <!-- Non-clickable Progress Dots -->
+    <div id="progressBar" class="progress-bar">
+      <div class="dot" data-step="1"></div>
+      <div class="dot" data-step="2"></div>
+      <div class="dot" data-step="3"></div>
+      <div class="dot" data-step="4"></div>
+      <div class="dot" data-step="5"></div>
+    </div>
+
+    <!-- STEP 0: Locked Cover Screen -->
+    <section id="step-0" class="step active cover-wrap">
+      <div class="cover-badge">✨ Welcome to 2027, My Whole World ✨</div>
+      <div class="cover-heart">❤️</div>
+      <h1 class="cover-title">For Hema Nagendra</h1>
+      <p class="cover-subtitle">
+        My Laddu • My Duckling • My Cutie Pie<br />
+        I made a little scrapbook just for you.
+      </p>
+      <button class="btn" onclick="goNext(1)">
+        Tap to Open Your 2027 Surprise ✨
+      </button>
+    </section>
+
+    <!-- STEP 1: Hero & 5-Photo Scrapbook Collage -->
+    <section id="step-1" class="step">
+      <div class="hero-top">✨ Happy New Year 2027 ✨</div>
+      <h1 class="main-title">Hema Nagendra</h1>
+      <div class="nicknames">My Laddu • My Duckling • My Cutie Pie</div>
+
+      <div class="scrapbook">
+        <div class="scrap-row">
+          <div class="photo-card tilt-left">
+            <div class="tape"></div>
+            <img src="jbkj.jpeg" alt="Hema" />
+          </div>
+          <div class="photo-card tilt-right">
+            <div class="tape"></div>
+            <img src="bj.jpeg" alt="laddu" />
+          </div>
+        </div>
+
+        <div class="photo-card featured tilt-slight-l">
+          <div class="tape"></div>
+          <img src="1.jpeg" alt="Us together" />
+        </div>
+
+        <div class="scrap-row">
+          <div class="photo-card tilt-slight-r">
+            <div class="tape"></div>
+            <img src="2.jpeg" alt="Duckling" />
+          </div>
+          <div class="photo-card tilt-left">
+            <div class="tape"></div>
+            <img src="3.jpeg" alt="CHINNA" />
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="goNext(2)">Next Surprise →</button>
+    </section>
+
+    <!-- STEP 2: Cream Parchment Love Note -->
+    <section id="step-2" class="step">
+      <h2 class="section-title">💌 A Love Note for 2027</h2>
+      <div class="parchment">
+        <h3>My Dearest Hema Nagendra,</h3>
+        <p>
+          As we step into 2027 together, I just want to remind you how deeply grateful I am to have you in my life. Whether you’re being my sweet <strong>Laddu</strong>, my adorable little <strong>Duckling</strong>, or my gorgeous <strong>Cutie Pie</strong>, you make every ordinary day feel bright and unforgettable.
+        </p>
+        <p>
+          Thank you for your patience, your laughter, your warmth, and the way you care so effortlessly. You are my favorite person to talk to, my favorite smile to see, and the best part of every plan I dream about for this new year.
+        </p>
+        <p>
+          In 2027, I promise to keep cheering for your dreams, listening to your stories, standing beside you through every season, and loving you a little more every single day.
+        </p>
+        <p style="text-align: right; font-style: italic; margin-top: 14px;">
+          Forever yours,<br />Ajay ❤️
+        </p>
+      </div>
+      <button class="btn" onclick="goNext(3)">Next Surprise →</button>
+    </section>
+
+    <!-- STEP 3: Poem About How She Looks -->
+    <section id="step-3" class="step">
+      <h2 class="section-title">✨ How Beautiful You Are</h2>
+      <div class="parchment poem-box">
+        <h3>A Poem For My Girl</h3>
+        <div class="poem-stanza">
+          You don’t even have to try to shine,<br />
+          Yet somehow you steal every single glance,<br />
+          With a smile so soft it slows down time,<br />
+          And turns a quiet room into a dance.
+        </div>
+        <div class="poem-stanza">
+          Your eyes hold magic, warm and bright,<br />
+          Like golden sparks against the midnight sky,<br />
+          Even in the simplest morning light,<br />
+          You’re the prettiest view that passes by.
+        </div>
+        <div class="poem-stanza">
+          From the flower tucked behind your ear,<br />
+          To the way you laugh without a care,<br />
+          Every little detail makes it clear<br />
+          There’s no one like you anywhere.
+        </div>
+        <div class="poem-stanza">
+          My Laddu, my Duckling, my Cutie Pie,<br />
+          Every year with you feels brand new—<br />
+          If I could make one wish for 2027,<br />
+          It’s simply more moments looking at you.
+        </div>
+      </div>
+      <button class="btn" onclick="goNext(4)">Next Surprise →</button>
+    </section>
+
+    <!-- STEP 4: 13 Interactive Sweet Messages -->
+    <section id="step-4" class="step">
+      <h2 class="section-title">❤️ 13 Sweet Notes for 2027</h2>
+      <div class="msg-hint">Tap each note to open it ✨</div>
+      <div id="msgList" class="msg-list"></div>
+      <button class="btn" onclick="goNext(5)">Final Surprise →</button>
+    </section>
+
+    <!-- STEP 5: 2027 Confetti & Sparkles Finale -->
+    <section id="step-5" class="step">
+      <h2 class="section-title">🎆 Happy New Year 2027!</h2>
+      <div class="parchment" style="text-align: center;">
+        <h3>To Many More Memories Together</h3>
+        <p>
+          You reached the final surprise, my <strong>Laddu</strong>! May 2027 bring you endless happiness, peace, glowing smiles, and everything your heart wishes for.
+        </p>
+        <p>
+          I’m so lucky to call you mine, <strong>Duckling</strong> &amp; <strong>Cutie Pie</strong>. Here’s to our best year yet!
+        </p>
+      </div>
+      <button class="btn btn-finale" onclick="launchCelebration()">
+        Tap for 2027 Confetti &amp; Sparkles ✨
+      </button>
+      <div class="footer-note">Made with all my love for Hema Nagendra • 2027</div>
+    </section>
+  </div>
+
+  <!-- Confetti Modal -->
+  <div id="celebrationModal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="font-size: 46px; margin-bottom: 10px;">🥂✨❤️</div>
+      <h2>Happy New Year 2027!</h2>
+      <p>
+        Cheers to you, <strong>Hema Nagendra</strong> — my Laddu, my Duckling, and my Cutie Pie! Thank you for being my whole world. I love you endlessly!
+      </p>
+      <button class="btn" onclick="resetToStart()">
+        Keep Sparkling ✨
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Ambient sparkles & hearts
+    (function initBackground() {
+      const container = document.getElementById("bg-effects");
+      for (let i = 0; i < 28; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        const size = Math.random() * 6 + 3;
+        s.style.width = size + "px";
+        s.style.height = size + "px";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.animationDuration = (Math.random() * 3 + 2.5) + "s";
+        s.style.animationDelay = (Math.random() * 4) + "s";
+        container.appendChild(s);
+      }
+
+      const hearts = ["♡", "♥", "✦"];
+      for (let i = 0; i < 12; i++) {
+        const h = document.createElement("div");
+        h.className = "bg-heart";
+        h.textContent = hearts[i % hearts.length];
+        h.style.left = Math.random() * 96 + "%";
+        h.style.fontSize = (Math.random() * 10 + 12) + "px";
+        h.style.animationDuration = (Math.random() * 8 + 9) + "s";
+        h.style.animationDelay = (Math.random() * 8) + "s";
+        container.appendChild(h);
+      }
+    })();
+
+    // Strictly forward-only step navigation
+    let currentStep = 0;
+    let resetTimer = null;
+
+    function goNext(nextStep) {
+      if (nextStep <= currentStep) return;
+      document.getElementById("step-" + currentStep).classList.remove("active");
+      currentStep = nextStep;
+      document.getElementById("step-" + currentStep).classList.add("active");
+
+      const bar = document.getElementById("progressBar");
+      bar.classList.add("visible");
+      document.querySelectorAll(".dot").forEach((dot) => {
+        const s = Number(dot.dataset.step);
+        dot.classList.remove("active", "done");
+        if (s === currentStep) dot.classList.add("active");
+        else if (s < currentStep) dot.classList.add("done");
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 13 Sweet Messages
+    const messages = [
+      { title: "1. My Favorite Notification", text: "No matter how busy or tiring my day is, seeing your name pop up on my screen instantly makes everything better." },
+      { title: "2. My Sweet Laddu", text: "You bring sweetness into every tiny moment—your voice, your jokes, and the way you care mean more to me than words can say." },
+      { title: "3. My Cute Duckling", text: "Your adorable expressions and little moods are honestly my favorite thing in the entire world." },
+      { title: "4. My Cutie Pie", text: "You don’t need filters or perfection to look stunning—your real, happy self is always breathtaking." },
+      { title: "5. Promise for Hard Days", text: "Whenever 2027 feels heavy or stressful, remember you never have to face anything alone. I’m always in your corner." },
+      { title: "6. Your Smile", text: "Your smile has a way of lighting up my whole mood in less than a second. Please keep smiling like that all year." },
+      { title: "7. Proud of You", text: "I’m so proud of the person you are becoming, how hard you try, and how kind your heart stays." },
+      { title: "8. More Laughs in 2027", text: "Here’s to more silly jokes, random conversations, and laughing until our stomachs hurt." },
+      { title: "9. You’re My Safe Place", text: "With you, I can completely be myself without pretending. Thank you for making love feel so easy and peaceful." },
+      { title: "10. Every Little Detail", text: "From the flower in your hair to the way you look when you’re sleepy, I notice and adore all the little things about you." },
+      { title: "11. Always Cheering for You", text: "Whatever goals or dreams you chase in 2027, I’ll be the loudest person clapping for you." },
+      { title: "12. Better Together", text: "Every memory we’ve made so far has been special, and I can’t wait to make a hundred more with you this year." },
+      { title: "13. My Only 2027 Wish", text: "If I get just one wish as the clock hits 2027, it’s simply this: more love, more peace, and more time with you." }
+    ];
+
+    const msgList = document.getElementById("msgList");
+    messages.forEach((m) => {
+      const item = document.createElement("div");
+      item.className = "msg-item";
+      item.innerHTML = `
+        <button class="msg-trigger" type="button">
+          <span>${m.title}</span>
+          <span class="msg-icon">▼</span>
+        </button>
+        <div class="msg-body">${m.text}</div>
+      `;
+      item.querySelector(".msg-trigger").addEventListener("click", () => {
+        item.classList.toggle("open");
+      });
+      msgList.appendChild(item);
+    });
+
+    // Confetti & Sparkles Finale + auto-return to Step 0 after 6 seconds
+    function launchCelebration() {
+      document.getElementById("celebrationModal").classList.add("show");
+      const symbols = ["✨", "❤️", "🌹", "🎉", "⭐", "💕"];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.fontSize = (Math.random() * 14 + 14) + "px";
+        piece.style.animationDuration = (Math.random() * 2.5 + 2.5) + "s";
+        piece.style.animationDelay = (Math.random() * 0.6) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5600);
+      }
+
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        resetToStart();
+      }, 6000);
+    }
+
+    function resetToStart() {
+      if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+      }
+      document.getElementById("celebrationModal").classList.remove("show");
+      document.getElementById("step-" + currentStep).classList.remove("active");
+      currentStep = 0;
+      document.getElementById("step-0").classList.add("active");
+      document.getElementById("progressBar").classList.remove("visible");
+      document.querySelectorAll(".dot").forEach((dot) => {
+        dot.classList.remove("active", "done");
+      });
+      document.querySelectorAll(".msg-item").forEach((item) => {
+        item.classList.remove("open");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
